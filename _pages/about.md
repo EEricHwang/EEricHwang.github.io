@@ -83,7 +83,7 @@ redirect_from:
 
 <div class="about-page">
   <div class="about-intro">
-    <p class="about-bio">I am a Ph.D. candidate in the <a href="https://engineering.purdue.edu/AAE">School of Aeronautics and Astronautics at Purdue University</a>, advised by Dr. Inseok Hwang.</p>
+    <p class="about-bio">I earned my Ph.D. in Aeronautics and Astronautics from <a href="https://engineering.purdue.edu/AAE">Purdue University</a>, under the supervision of Dr. Inseok Hwang.</p>
     <p class="about-lead">I develop control and estimation methods that help autonomous systems operate safely under cyberattacks, uncertainty, and limited energy resources.</p>
     <nav class="about-actions" aria-label="Profile resources">
       <a class="about-cv" href="https://drive.google.com/file/d/1KfoiL3WSCRDaNayPMSjwQfOM4LnIjxmh/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="View CV (new tab)">View CV <span aria-hidden="true">↗</span></a>
