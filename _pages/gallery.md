@@ -3,15 +3,21 @@ layout: archive
 title: "Gallery"
 permalink: /gallery/
 author_profile: true
-gallery_photos: []
-# To add photos, replace the line above with entries like this:
-# gallery_photos:
-#   - date: "2026-11-23"
-#     image: "/images/gallery/photo-name.jpg"
-#     title: "A short title"
-#     caption: "A short description of this moment."
-#     alt: "Describe who or what is visible in the photograph."
-# Use quoted dates in YYYY-MM-DD format. Newest photos appear first.
+gallery_photos:
+  - date: "2026-11-23"
+    image: "/images/gallery/phd-defense-2026-presentation.jpg"
+    title: "Ph.D. Dissertation Defense"
+    caption: "Presenting my research on secure, safe, and resilient multi-agent systems, energy-aware control, and battery state-of-charge estimation at Purdue University."
+    alt: "A presenter at a lectern between two screens showing research slides during a Ph.D. defense."
+  - date: "2026-11-23"
+    image: "/images/gallery/phd-defense-2026-group.jpg"
+    title: "After the Defense"
+    caption: "A group photo following the successful defense of my Ph.D. dissertation at Purdue University."
+    alt: "A group posing in front of two screens displaying the Ph.D. defense title."
+    focus: "bottom"
+# Add more entries using the same format. Use quoted dates in YYYY-MM-DD format.
+# Newest dates appear first. Photos on the same date follow the order above.
+# Optional focus: "bottom" keeps subjects near the bottom visible in the thumbnail.
 ---
 
 <style>
@@ -23,7 +29,8 @@ gallery_photos: []
 .gallery-page .gallery-figure { display: block; width: 100%; margin: 0; }
 .gallery-page .gallery-open { display: block; width: 100%; color: var(--gallery-accent); background: #eef3f1; }
 .gallery-page .gallery-open:focus-visible { outline: 3px solid var(--gallery-accent); outline-offset: -3px; }
-.gallery-page .gallery-open img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 0; border-radius: 0; margin: 0; box-shadow: none; }
+.gallery-page .gallery-open img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 0; border-radius: 0; margin: 0; box-shadow: none; }
+.gallery-page .gallery-open img.gallery-focus-bottom { object-position: center bottom; }
 .gallery-page .gallery-open:hover img { box-shadow: none; opacity: .94; }
 .gallery-page .gallery-caption { display: block; margin: 0; padding: .85rem 1rem 1rem; color: var(--gallery-muted); font-family: inherit; font-size: inherit; }
 .gallery-date { display: block; margin: 0; color: var(--gallery-accent); font-size: .66em; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.6; }
@@ -49,15 +56,17 @@ gallery_photos: []
 
 <div class="gallery-page" id="gallery-page">
   <p class="gallery-intro">A collection of moments from research and everyday life.</p>
-  {% assign gallery_photos = page.gallery_photos | sort: 'date' | reverse %}
-  {% if gallery_photos.size > 0 %}
+  {% assign gallery_dates = page.gallery_photos | map: 'date' | uniq | sort | reverse %}
+  {% if page.gallery_photos.size > 0 %}
   <ol class="gallery-grid" aria-label="Photos, newest first" role="list">
-    {% for photo in gallery_photos %}
+    {% for gallery_date in gallery_dates %}
+    {% assign dated_photos = page.gallery_photos | where: 'date', gallery_date %}
+    {% for photo in dated_photos %}
     {% assign photo_alt = photo.alt | default: photo.caption | default: photo.title | default: 'Gallery photograph' %}
     <li class="gallery-card">
       <figure class="gallery-figure">
         <a class="gallery-open image-popup" href="{{ photo.image | relative_url | escape }}" title="{{ photo.date | date: '%B %-d, %Y' }}" target="_blank" rel="noopener noreferrer" aria-label="View full-size photo: {{ photo_alt | escape }}">
-          <img src="{{ photo.image | relative_url | escape }}" alt="{{ photo_alt | escape }}" loading="lazy" decoding="async">
+          <img{% if photo.focus == 'bottom' %} class="gallery-focus-bottom"{% endif %} src="{{ photo.image | relative_url | escape }}" alt="{{ photo_alt | escape }}" loading="lazy" decoding="async">
         </a>
         <figcaption class="gallery-caption">
           <time class="gallery-date" datetime="{{ photo.date | escape }}">{{ photo.date | date: '%B %-d, %Y' }}</time>
@@ -66,6 +75,7 @@ gallery_photos: []
         </figcaption>
       </figure>
     </li>
+    {% endfor %}
     {% endfor %}
   </ol>
   {% else %}
