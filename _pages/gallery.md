@@ -15,8 +15,31 @@ gallery_photos:
     caption: "A group photo following the successful defense of my Ph.D. dissertation at Purdue University."
     alt: "A group posing in front of two screens displaying the Ph.D. defense title."
     focus: "bottom"
-# Add more entries using the same format. Use quoted dates in YYYY-MM-DD format.
+  - date: "2026-10-29"
+    image: "/images/gallery/mecc-2026-canyon.jpg"
+    title: "Arizona Scenery"
+    caption: "A canyon view during my trip to Arizona for MECC 2026."
+    alt: "A wide canyon landscape beneath a blue sky with wispy clouds."
+    focus: "bottom"
+  - date: "2026-10-28"
+    image: "/images/gallery/mecc-2026-group.jpg"
+    title: "MECC 2026 Gathering"
+    caption: "A group photo at the Modeling, Estimation and Control Conference in Phoenix, Arizona."
+    alt: "Conference attendees posing together around a colorful MECC 2026 photo frame."
+  - date: "2026-10-27"
+    image: "/images/gallery/mecc-2026-presentation.jpg"
+    title: "Presenting at MECC 2026"
+    caption: "Presenting my work on Koopman-based state-of-charge observer design for lithium-ion batteries using an LMI-based framework."
+    alt: "A presenter standing at a lectern beside the title slide of a talk on Koopman-based battery state-of-charge observer design."
+  - date: "2026-10"
+    image: "/images/gallery/mecc-2026-selfie.jpg"
+    title: "Moments at MECC 2026"
+    caption: "With fellow attendees at the conference venue in Phoenix, Arizona."
+    alt: "Three conference attendees taking a selfie in front of the MECC 2026 photo frame."
+    focus: "bottom"
+# Use quoted dates: YYYY-MM-DD, or YYYY-MM when the exact day is unknown.
 # Newest dates appear first. Photos on the same date follow the order above.
+# Month-only entries follow the dated photos within that month.
 # Optional focus: "bottom" keeps subjects near the bottom visible in the thumbnail.
 ---
 
@@ -63,13 +86,20 @@ gallery_photos:
     {% assign dated_photos = page.gallery_photos | where: 'date', gallery_date %}
     {% for photo in dated_photos %}
     {% assign photo_alt = photo.alt | default: photo.caption | default: photo.title | default: 'Gallery photograph' %}
+    {% assign photo_date_value = photo.date %}
+    {% assign photo_date_format = '%B %-d, %Y' %}
+    {% if photo.date.size == 7 %}
+      {% assign photo_date_value = photo.date | append: '-01' %}
+      {% assign photo_date_format = '%B %Y' %}
+    {% endif %}
+    {% assign photo_date_label = photo_date_value | date: photo_date_format %}
     <li class="gallery-card">
       <figure class="gallery-figure">
-        <a class="gallery-open image-popup" href="{{ photo.image | relative_url | escape }}" title="{{ photo.date | date: '%B %-d, %Y' }}" target="_blank" rel="noopener noreferrer" aria-label="View full-size photo: {{ photo_alt | escape }}">
+        <a class="gallery-open image-popup" href="{{ photo.image | relative_url | escape }}" title="{{ photo_date_label }}" target="_blank" rel="noopener noreferrer" aria-label="View full-size photo: {{ photo_alt | escape }}">
           <img{% if photo.focus == 'bottom' %} class="gallery-focus-bottom"{% endif %} src="{{ photo.image | relative_url | escape }}" alt="{{ photo_alt | escape }}" loading="lazy" decoding="async">
         </a>
         <figcaption class="gallery-caption">
-          <time class="gallery-date" datetime="{{ photo.date | escape }}">{{ photo.date | date: '%B %-d, %Y' }}</time>
+          <time class="gallery-date" datetime="{{ photo.date | escape }}">{{ photo_date_label }}</time>
           {% if photo.title and photo.title != '' %}<h2 class="gallery-photo-title">{{ photo.title | escape }}</h2>{% endif %}
           {% if photo.caption and photo.caption != '' %}<p class="gallery-photo-description">{{ photo.caption | escape }}</p>{% endif %}
         </figcaption>
