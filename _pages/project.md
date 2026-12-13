@@ -323,7 +323,7 @@ author_profile: true
       </div>
       <h4 class="project-contributions-title">Key contributions</h4>
       <ul class="project-contributions">
-        <li>Led the design and implementation of real-time, MPC-based Eco-Adaptive Cruise Control for Class 8 semi-trucks.</li>
+        <li>Led the design and implementation of real-time, MPC-based Eco-Adaptive Cruise Control (Eco-ACC) for Class 8 semi-trucks.</li>
         <li>Incorporated road-grade preview and preceding-vehicle interactions to balance fuel efficiency with safety margins.</li>
       </ul>
       <p class="project-methods">Model predictive control (MPC) · Road-grade preview · Safe following distance</p>
